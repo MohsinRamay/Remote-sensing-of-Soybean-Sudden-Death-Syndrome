@@ -19,11 +19,11 @@ knitr::opts_chunk$set(
 
     -   At Marsden Farm, we collected data for 4 years (2016-2019).
 
-![**Figure 1:** Quadrats (yellow boxes) in soybean plots at Marsden Farm of Iowa State University.](Marsden%20Farm.png "Marsden Farm")
+![**Figure 1:** Quadrats (yellow boxes) in soybean plots at Marsden Farm of Iowa State University.](images/Marsden%20Farm.png "Marsden Farm")
 
 -   At Hinds Farm, we obtained data for 2 years (2018-2019).
 
-![**Figure 2:** Soybean quadrats at Hinds Farm Experiment.](Hinds%20Microplots.jpg "Hinds Farm")
+![**Figure 2:** Soybean quadrats at Hinds Farm Experiment.](images/Hinds%20Microplots.jpg "Hinds Farm")
 
 -   At each site, the experiments were designed using Randomized Complete Block Design (RCBD).
 
@@ -39,7 +39,7 @@ knitr::opts_chunk$set(
 
     -   Canopy reflectance measurements were started earlier in the seasons, way before foliar symptom onset.
 
-    ![**Figure 3:** Soybean canopy reflectance readings in marked quadrats using Handheld Multispectral Radiometer.](Radiometer%20Readings.JPG "Handheld Radiometer"){width="2500"}
+    ![**Figure 3:** Soybean canopy reflectance readings in marked quadrats using Handheld Multispectral Radiometer.](images/Radiometer%20Readings.JPG "Handheld Radiometer"){width="2500"}
 
     -   Multispectral data consisted of 8 wavebands that were in the region of Red, Blue, Green and Near Infrared light.
 
@@ -47,9 +47,9 @@ knitr::opts_chunk$set(
 
     -   **Disease incidence** was calculated as the percentage of soybean plants showing foliar SDS symptoms in the quadrat.
 
-    ![**Figure 4:** Foliar symptoms of SDS.](SDS1.jpg "SDS")
+    ![**Figure 4:** Foliar symptoms of SDS.](images/SDS1.jpg "SDS")
 
-    ![**Figure 5:** SDS patches (yellowing) can be seen while standing outside the field.](SDS%20in%20Field.JPG "SDS in Hinds")
+    ![**Figure 5:** SDS patches (yellowing) can be seen while standing outside the field.](images/SDS%20in%20Field.JPG "SDS in Hinds")
 
     -   **Note:** In 2019, we did not observe (very few symptomatic quadrats) foliar SDS symptoms at both farms; thus we do not have disease data for 2019 growing season.
 
@@ -72,7 +72,7 @@ knitr::opts_chunk$set(
 
     -   As the data were collected over time, we can convert the repeated measures to smooth functions and then analyze them using FDA.
 
-![**Figure 6:** Trends of canopy reflectance in Near Infrared (NIR) waveband (810 nm) over time in 2016.](FDA.png "FDA")
+![**Figure 6:** Trends of canopy reflectance in Near Infrared (NIR) waveband (810 nm) over time in 2016.](images/FDA.png "FDA")
 
 # Setup
 
@@ -88,10 +88,10 @@ library(janitor)
 ## Import data
 
 ```{r message=FALSE, warning=FALSE}
-Marsden_RFL <- read_csv("Marsden_RFL.csv")
-Marsden_SDS <- read_csv("Marsden_SDS.csv")
-Hinds_RFL <- read_csv("Hinds_RFL.csv")
-Hinds_SDS <- read_csv("Hinds_SDS.csv")
+Marsden_RFL <- read_csv("data/Marsden_RFL.csv")
+Marsden_SDS <- read_csv("data/Marsden_SDS.csv")
+Hinds_RFL <- read_csv("data/Hinds_RFL.csv")
+Hinds_SDS <- read_csv("data/Hinds_SDS.csv")
 ```
 
 # Exploratory Data Analysis
@@ -129,6 +129,8 @@ Marsden_RFL %>%
 -   These wavebands fall in the blue, green, red, red edge and NIR regions of light.
 
     -   810 nm is the Near Infrared (NIR) waveband.
+
+-   For 2016, the 710 nm waveband is left out because of a sensor fault (see `Data.Rmd`).
 
 ##### 2016
 
